@@ -1,0 +1,261 @@
+{include file="public/header"/}
+
+<div class="layui-fluid">
+    <div class="layui-row">
+        <form class="layui-form">
+            <div class="layui-form-item">
+                <label class="layui-form-label">边框</label>
+                <div class="layui-inline">
+                    <select name="info[1][one_level]" class="one_level" lay-filter='one'>
+                        <option value="">请选择</option>
+                        <option value="bom_aluminum">铝型材</option>
+                        <option value="bom_flower">花件</option>
+                        <option value="bom_five">五件</option>
+                        <option value="bom_hands">把手位</option>
+                        <option value="bom_yarn">纱网</option>
+                    </select>
+                    <input name="info[1][type]" type='hidden' value='1'/>
+                </div>
+                <div class="layui-inline">
+                    <select name="info[1][two_level]" class="boms">
+                        
+                    </select>
+                </div>
+                <div class="layui-inline">
+                    <input type="text" name="take" class="layui-input" placeholder="框搭框">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">外框</label>
+                <div class="layui-inline">
+                    <select name="info[2][one_level]" class="one_level" lay-filter='one'>
+                        <option value="">请选择</option>
+                        <option value="bom_aluminum">铝型材</option>
+                        <option value="bom_flower">花件</option>
+                        <option value="bom_five">五件</option>
+                        <option value="bom_hands">把手位</option>
+                        <option value="bom_yarn">纱网</option>
+                    </select>
+                    <input name="info[2][type]" type='hidden' value='2'/>
+                </div>
+                
+                <div class="layui-inline">
+                    <select name="info[2][two_level]" class="boms">
+                        
+                    </select>
+                </div>
+                <div class="layui-inline">
+                    <input type="text" name="frame_take_fan" class="layui-input" placeholder="框搭扇">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">内框</label>
+                <div class="layui-inline">
+                    <select name="info[3][one_level]" class="one_level" lay-filter='one'>
+                        <option value="">请选择</option>
+                        <option value="bom_aluminum">铝型材</option>
+                        <option value="bom_flower">花件</option>
+                        <option value="bom_five">五件</option>
+                        <option value="bom_hands">把手位</option>
+                        <option value="bom_yarn">纱网</option>
+                    </select>
+                    <input name="info[3][type]" type='hidden' value='3'/>
+                </div>
+                
+                <div class="layui-inline">
+                    <select name="info[3][two_level]" class="boms">
+                        
+                    </select>
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">中横</label>
+                <div class="layui-inline">
+                    <select name="info[4][one_level]" class="one_level" lay-filter='one'>
+                        <option value="">请选择</option>
+                        <option value="bom_aluminum">铝型材</option>
+                        <option value="bom_flower">花件</option>
+                        <option value="bom_five">五件</option>
+                        <option value="bom_hands">把手位</option>
+                        <option value="bom_yarn">纱网</option>
+                    </select>
+                    <input name="info[4][type]" type='hidden' value='4'/>
+                </div>
+                
+                <div class="layui-inline">
+                    <select name="info[4][two_level]" lay-verify="required" class="boms">
+                        
+                    </select>
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">扇</label>
+                <div class="layui-inline">
+                    <select name="info[5][one_level]" class="one_level" lay-filter='one'>
+                        <option value="">请选择</option>
+                        <option value="bom_aluminum">铝型材</option>
+                        <option value="bom_flower">花件</option>
+                        <option value="bom_five">五件</option>
+                        <option value="bom_hands">把手位</option>
+                        <option value="bom_yarn">纱网</option>
+                    </select>
+                    <input name="info[5][type]" type='hidden' value='5'/>
+                </div>
+                
+                <div class="layui-inline">
+                    <select name="info[5][two_level]" lay-verify="required" class="boms">
+                        
+                    </select>
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">小门框</label>
+                <div class="layui-inline">
+                    <select name="info[6][one_level]" class="one_level" lay-filter='one'>
+                        <option value="">请选择</option>
+                        <option value="bom_aluminum">铝型材</option>
+                        <option value="bom_flower">花件</option>
+                        <option value="bom_five">五件</option>
+                        <option value="bom_hands">把手位</option>
+                        <option value="bom_yarn">纱网</option>
+                    </select>
+                    <input name="info[6][type]" type='hidden' value='6'/>
+                </div>
+                
+                <div class="layui-inline" style="width:25%">
+                    <select name="info[6][two_level]" class="boms">
+                        
+                    </select>
+                </div>
+                <div class="layui-inline" style="width: 10%">
+                    <input type="text" name="small_frame" class="layui-input" placeholder="小门框搭框">
+                </div>
+                <div class="layui-inline" style="width: 10%">
+                    <input type="text" name="small_fan" class="layui-input" placeholder="小门框搭扇">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">面管</label>
+                <div class="layui-inline">
+                    <select name="info[7][one_level]" class="one_level" lay-filter='one'>
+                        <option value="">请选择</option>
+                        <option value="bom_aluminum">铝型材</option>
+                        <option value="bom_flower">花件</option>
+                        <option value="bom_five">五件</option>
+                        <option value="bom_hands">把手位</option>
+                        <option value="bom_yarn">纱网</option>
+                    </select>
+                    <input name="info[7][type]" type='hidden' value='3'/>
+                </div>
+
+                <div class="layui-inline">
+                    <select name="info[7][two_level]" class="boms">
+
+                    </select>
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">立柱</label>
+                <div class="layui-inline">
+                    <select name="info[8][one_level]" class="one_level" lay-filter='one'>
+                        <option value="">请选择</option>
+                        <option value="bom_aluminum">铝型材</option>
+                        <option value="bom_flower">花件</option>
+                        <option value="bom_five">五件</option>
+                        <option value="bom_hands">把手位</option>
+                        <option value="bom_yarn">纱网</option>
+                    </select>
+                    <input name="info[8][type]" type='hidden' value='3'/>
+                </div>
+
+                <div class="layui-inline">
+                    <select name="info[8][two_level]" class="boms">
+
+                    </select>
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">横杆</label>
+                <div class="layui-inline">
+                    <select name="info[9][one_level]" class="one_level" lay-filter='one'>
+                        <option value="">请选择</option>
+                        <option value="bom_aluminum">铝型材</option>
+                        <option value="bom_flower">花件</option>
+                        <option value="bom_five">五件</option>
+                        <option value="bom_hands">把手位</option>
+                        <option value="bom_yarn">纱网</option>
+                    </select>
+                    <input name="info[9][type]" type='hidden' value='3'/>
+                </div>
+
+                <div class="layui-inline">
+                    <select name="info[9][two_level]" class="boms">
+
+                    </select>
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">内竖杆</label>
+                <div class="layui-inline">
+                    <select name="info[10][one_level]" class="one_level" lay-filter='one'>
+                        <option value="">请选择</option>
+                        <option value="bom_aluminum">铝型材</option>
+                        <option value="bom_flower">花件</option>
+                        <option value="bom_five">五件</option>
+                        <option value="bom_hands">把手位</option>
+                        <option value="bom_yarn">纱网</option>
+                    </select>
+                    <input name="info[10][type]" type='hidden' value='3'/>
+                </div>
+
+                <div class="layui-inline">
+                    <select name="info[10][two_level]" class="boms">
+
+                    </select>
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label for="L_repass" class="layui-form-label"></label>
+                <input name="series_id" type="hidden" value="{$id}"/>
+                <button class="layui-btn" lay-filter="add" lay-submit="">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+    layui.use(['form', 'layer'],
+            function () {
+                $ = layui.jquery;
+                var form = layui.form,
+                layer = layui.layer;
+              
+                //监听select,selct二级联动
+                form.on('select(one)',
+                        function (data) {
+                             $.post("{:url('findbom')}",{table:data.value},function(obj){
+                                var html = '';
+                                var array = obj.data;     
+                                for(i=0;i<array.length;i++){
+                                    html += "<option value="+array[i]['id']+">"+array[i]['code']+"("+array[i]['name']+")</option>";
+                                }
+                                $(data.elem).parent().next().find('select').html(html);
+                                form.render('select');  //更新渲染
+                             },'json');
+                        });
+                        
+                //监听提交表单
+                form.on('submit(add)',
+                        function (data) {                            
+                            ajaxform("{:url('series/bomAdd')}", data.field,2);
+                            return false;
+                        });
+            });
+
+</script>
+<script src="__STATIC__/js/jquery.min.js" charset="utf-8"></script>  
+<script>
+    
+</script>
+</body>
+
+</html>

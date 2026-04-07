@@ -1,0 +1,229 @@
+{include file="public/header"/}
+<style type="text/css">
+.layui-card-header{height:auto;}
+</style>    
+    <body>
+        <div class="x-nav">
+            <span class="layui-breadcrumb">
+               <a href="javascript:void(0)">已报价订单</a>
+            </span> 
+            
+            <a class="layui-btn layui-btn-small" style="line-height:1.6em;margin-top:3px;float:right" onclick="location.reload()" title="刷新">
+                <i class="layui-icon layui-icon-refresh" style="line-height:30px"></i>
+            </a>
+        </div>
+        <div class="layui-fluid">
+            <div class="layui-row layui-col-space15">
+                <div class="layui-col-md12">
+                    <div class="layui-card">
+                        <div class="layui-card-body ">
+                            
+                        </div>
+                        <div class="layui-card-header">
+                            <form class="layui-form layui-col-space5" action="" id='form1'>
+                                
+                                <div class="layui-input-inline layui-show-xs-block">
+                                    <input type="text" name="keyword" placeholder="经销商名/订单号/电话/地址" autocomplete="off" class="layui-input" value="{$keyword_search}">
+                                </div>
+                                 <div class="layui-input-inline layui-show-xs-block">
+                                    <input type="text" id='start_time' name="start_time" placeholder="开始时间" autocomplete="off" class="layui-input" value='{$start_search}'>
+                                </div>
+                                <div class="layui-input-inline layui-show-xs-block">
+                                    <input type="text" id='end_time' name="end_time" placeholder="结束时间" autocomplete="off" class="layui-input" value='{$end_search}'>
+                                </div>
+                                <div class="layui-input-inline layui-show-xs-block">
+                                    <select name='sales_name'>
+                                        <option value=''>选择业务代表</option>
+                                        {volist name='sales_name' id='v'}
+                                        <option value='{$v.sales_name}' {if condition="$sales_name_search eq $v['sales_name']"}selected{/if}>{$v.sales_name}</option>
+                                        {/volist}
+                                    </select>
+                                </div>
+                                <div class="layui-input-inline layui-show-xs-block">
+                                    <select name='type'>
+                                    	<option value=''>全部订单</option>
+                                        <option value='1' {if condition="$type_search eq 1"}selected{/if}>常规</option>
+                                        <option value='2' {if condition="$type_search eq 2"}selected{/if}>加急</option>
+                                        <option value='3' {if condition="$type_search eq 3"}selected{/if}>样板</option>
+                                        <option value='4' {if condition="$type_search eq 4"}selected{/if}>返修单</option>
+                                        <option value='5' {if condition="$type_search eq 5"}selected{/if}>单剪网</option>
+                                        <option value='6' {if condition="$type_search eq 6"}selected{/if}>单切料</option>
+                                        <option value='7' {if condition="$type_search eq 7"}selected{/if}>工程</option>
+                                    </select>
+                                </div>
+                                <div class="layui-input-inline layui-show-xs-block">
+                                    <button class="layui-btn" lay-submit="" lay-filter="sreach">
+                                        <i class="layui-icon">&#xe615;</i>
+                                    </button>
+                                </div>
+                                <div class="layui-input-inline layui-show-xs-block">
+                                    <button class="layui-btn layui-btn-normal" type='button' id='export_price2'>
+                                        导出数据
+                                    </button>
+                                    <a class="layui-btn" href="{:url('add')}">
+                                        <i class="layui-icon"></i>添加订单
+                                    </a>
+                                </div>
+<!--                                 <div class="layui-input-inline" style="float: right">
+                                    
+                                </div> -->
+                            </form>
+                        </div>
+                        <blockquote class="layui-elem-quote" style="margin: 0 1%;padding: 8px;">
+                            统计:&nbsp;&nbsp;&nbsp;&nbsp;总欠款金额:{$no_pay.no_pay}&nbsp;&nbsp;&nbsp;&nbsp;总金额:{$total_money}
+                        </blockquote>
+                        <div class="layui-card-body ">
+                            <table class="layui-table layui-form" lay-filter="demo">
+                                <thead>
+                                    <tr>   
+                                        <th lay-data="{field:'add_type', minWidth:58}">方式</th>
+                                        <th lay-data="{field:'zxc', minWidth:70}">状态</th> 
+                                        <th lay-data="{field:'type', minWidth:75}">类型</th> 
+                                        <th lay-data="{field:'number', minWidth:109}">订单编号</th>
+                                        <!-- <th lay-data="{field:'dealer', minWidth:80}">经销商</th> -->
+                                        <!-- <th lay-data="{field:'sales_name', minWidth:30}">业务代表</th> -->
+                                        <th lay-data="{field:'send_address', minWidth:300}">送货地址</th>
+                                        <!-- <th lay-data="{field:'addtime', minWidth:60}">下单时间</th>
+                                        <th lay-data="{field:'count', minWidth:60,width:60}">数量</th>
+                                        <th lay-data="{field:'area',minWidth:60}">面积</th> -->
+                                        <th lay-data="{field:'total_price', minWidth:80}">总金额</th>
+                                        
+                                        <th lay-data="{field:'operate', minWidth:50}">操作</th></tr>
+                                </thead>
+                                <tbody>
+                                    {volist name="list" id="v"}
+                                    <tr>
+                                        <td>{if condition="$v['add_type'] eq 0"}工厂{else/}经销商{/if}</td>
+                                        {if condition="$group_id eq 1"}
+                                        <td>{if condition="$v['dealer_status'] eq 0"}
+                                            <button class="layui-btn layui-btn-normal" onclick="check({$v.id})">点击审核</button>
+                                            {else/}
+                                                {if condition="$v['status_text'] eq '生产中'"}
+                                                <a href='javascript:void(0)' style="color: #009688" onclick="xadmin.open('进度查询', '{:url('Orderprogress/orderdetail',array('ordernum'=>$v['number'],'is_mobile'=>1))}','', 170)">
+                                                    {$v.status_text}
+                                                </a>
+                                                {else/}{$v.status_text}
+                                                {/if}
+                                            {/if}
+                                        </td>
+                                        {else/}
+                                        <td>{if condition="$v['status_text'] eq '生产中'"}
+                                            <a href='javascript:void(0)' style="color: #009688" onclick="xadmin.open('进度查询', '{:url('Orderprogress/orderdetail',array('ordernum'=>$v['number'],'is_mobile'=>1))}','', 170)">
+                                                {$v.status_text}
+                                            </a>
+                                            {else/}{$v.status_text}
+                                            {/if}
+                                        </td>
+                                        {/if}
+                                        <td>
+                                        	{if condition="$v['type'] eq 1"}常规{/if}
+                                        	{if condition="$v['type'] eq 2"}加急{/if}
+                                        	{if condition="$v['type'] eq 3"}样板{/if}
+                                        	{if condition="$v['type'] eq 4"}返修单{/if}
+                                        	{if condition="$v['type'] eq 5"}单剪网{/if}
+                                        	{if condition="$v['type'] eq 6"}单切料{/if}
+                                        </td>
+                                        <td>{$v.number}</td>
+                                        <!-- <td>{$v.dealer}</td> -->
+                                        <!-- <td>{$v.sales_name}</td> -->
+                                        <td>{$v.send_address}</td>
+                                        <!-- <td>{$v.addtime|date='Y/m/d',###}</td>
+                                        <td>{$v.count}</td>
+                                        <td>{$v.area}</td> -->
+                                        <td>{$v.total_price}</td>
+                                        
+                                        <td class="td-manage">
+                                            {if condition="$group_id eq 1"}
+                                            <a title="查看" href="{:url('order/edit',array('id'=>$v['id']))}">
+                                                <i class="layui-icon">&#xe63c;</i></a>
+                                            </a>
+                                            {else/}
+                                            <a title="查看" href="{:url('dealerorder/edit',array('id'=>$v['id']))}">
+                                                <i class="layui-icon">&#xe63c;</i></a>
+                                            </a>
+                                            {/if}
+
+                                            {if condition="$group_id eq 1 || $v['dealer_status'] eq 0"}
+                                            <a title="删除" onclick="member_del(this,{$v.id})" href="javascript:;">
+                                                <i class="layui-icon">&#xe640;</i>
+                                            </a>
+                                            {/if}
+                                        </td>
+                                    </tr>
+                                     {/volist}
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="layui-card-body ">
+                            <div class="page">
+                                    {$page}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+    <script>layui.use(['laydate', 'form','table'],
+        function() {
+            $ = layui.jquery;
+            var laydate = layui.laydate;
+            var  form = layui.form;
+            var table = layui.table;
+            //转换静态表格
+            table.init('demo', {
+//                height: 689 //设置高度
+                limit: 15 //注意：请务必确保 limit 参数（默认：10）是与你服务端限定的数据条数一致
+                //支持所有基础参数
+            });
+
+
+            $('#export_price2').click(function(){
+                var start = $('#start_time').val();
+                var end = $('#end_time').val();
+                $('#form1').attr('action',"{:url('exportPrice')}")
+                $('#form1').submit();
+                $('#form1').attr('action',"")
+            })
+
+            //执行一个laydate实例
+            laydate.render({
+                elem: '#start_time' //指定元素
+            });
+
+            //执行一个laydate实例
+            laydate.render({
+                elem: '#end_time' //指定元素
+            });
+            
+            // 监听全选
+            form.on('checkbox(checkall)', function(data){
+
+              if(data.elem.checked){
+                $('tbody input').prop('checked',true);
+              }else{
+                $('tbody input').prop('checked',false);
+              }
+              form.render('checkbox');
+            });
+        });
+
+       function check(id){
+            layer.confirm('确认要审核吗？',
+            function(index) {
+                ajaxform("{:url('dealerorder/check')}",{id:id},1);
+            });
+       }
+        /*删除*/
+        function member_del(obj, id) {
+            layer.confirm('确认要删除吗？',
+            function(index) {
+                //发异步删除数据
+                ajaxform("{:url('order/delOrder')}",{id:id},1);
+            });
+        }
+    
+        
+    </script>
+
+</html>
